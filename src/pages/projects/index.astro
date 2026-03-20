@@ -1,0 +1,71 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const allProjects = await getCollection('projects');
+const projects = allProjects.sort((a, b) => (a.data.order || 0) - (b.data.order || 0));
+---
+
+<Layout title="Projets — Joachim Douillard" pageIndex={2}>
+  <span class="s-num" aria-hidden="true">03</span>
+  <div class="slide-inner projects-slide-inner stagger">
+
+    <div class="s-head" style="margin-bottom: 1.5rem;">
+      <h2 class="s-title" style="view-transition-name: hero-cta">Projets</h2>
+      <span class="s-idx">03</span>
+      <p class="s-subtitle">Réalisations universitaires et personnelles</p>
+    </div>
+
+    <div class="proj-grid">
+      {projects.map(p => (
+        <a href={`/projects/${p.id}`} class="proj-card">
+          <div class="proj-card-content">
+            <div>
+              <div class={`proj-cat ${p.data.accent}`}>{p.data.category}</div>
+              <div class="proj-name">{p.data.title}</div>
+              <div class="proj-desc">{p.data.description}</div>
+            </div>
+            <div>
+              <div class="tags">
+                {p.data.tech.slice(0, 4).map((t: string) => (
+                  <span class="tag">{t}</span>
+                ))}
+                {p.data.tech.length > 4 && (
+                  <span class="tag">+{p.data.tech.length - 4}</span>
+                )}
+              </div>
+              {(p.data.duration || p.data.teamSize) && (
+                <div class="proj-meta">
+                  {p.data.duration && <span>{p.data.duration}</span>}
+                  {p.data.teamSize && <span>{p.data.teamSize}</span>}
+                </div>
+              )}
+            </div>
+          </div>
+
+          <div class="proj-card-thumb">
+            {p.data.thumbnail ? (
+              <img src={p.data.thumbnail} alt={p.data.title} loading="lazy" />
+            ) : p.data.demoVideo ? (
+              <video src={p.data.demoVideo} muted loop playsinline preload="metadata" />
+            ) : (
+              <div class="no-thumb">no preview</div>
+            )}
+          </div>
+
+          <span class="card-hint">voir le projet</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</Layout>
+
+<script>
+  document.querySelectorAll('.proj-card video').forEach(v => {
+    const video = v as HTMLVideoElement;
+    const card = video.closest('.proj-card');
+    if (!card) return;
+    card.addEventListener('mouseenter', () => video.play().catch(() => {}));
+    card.addEventListener('mouseleave', () => { video.pause(); video.currentTime = 0; });
+  });
+</script>

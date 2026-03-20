@@ -1,0 +1,57 @@
+---
+import Icon from '../icons/Icon.astro';
+import SectionLabel from '../ui/SectionLabel.astro';
+import SocialLinks from '../ui/SocialLinks.astro';
+import ContactForm from '../ui/ContactForm.astro';
+import PrivacyBlock from '../ui/PrivacyBlock.astro';
+import { contact, socials } from '../../data/site';
+---
+<section id="contact" class="slide">
+  <div class="slide-content">
+    <SectionLabel text="Contact" />
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+
+      <!-- Left -->
+      <div class="reveal space-y-6">
+        <h2 class="text-3xl sm:text-4xl font-bold font-heading">
+          {contact.heading[0]}<br />{contact.heading[1]}<span class="text-accent-pink">.</span>
+        </h2>
+        <p class="text-text-secondary max-w-md leading-relaxed">{contact.description}</p>
+
+        <div class="space-y-4 font-mono text-sm">
+          <div class="flex items-center gap-3 text-text-secondary">
+            <Icon name="mail" class="w-5 h-5 text-accent-cyan" />
+            {contact.email}
+          </div>
+          <div class="flex items-center gap-3 text-text-secondary">
+            <Icon name="location" class="w-5 h-5 text-accent-purple" />
+            {contact.location}
+          </div>
+        </div>
+
+        <div class="pt-4">
+          <p class="font-mono text-xs text-text-muted mb-3">{'>'} find me in:</p>
+          <SocialLinks links={socials} />
+        </div>
+      </div>
+
+      <!-- Right -->
+      <div class="reveal">
+        <ContactForm action={contact.formAction} />
+        <div class="mt-4">
+          <PrivacyBlock />
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="mt-16 pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-text-muted">
+      <p>&copy; {new Date().getFullYear()} Joachim Douillard. Construit avec Astro + Tailwind.</p>
+      <p>{'>'} find me in:
+        {socials.map((s, i) => (
+          <><a href={s.url} target="_blank" rel="noopener" class="text-text-secondary hover:text-accent-cyan transition-colors cursor-pointer">{s.name}</a>{i < socials.length - 1 && ' / '}</>
+        ))}
+      </p>
+    </div>
+  </div>
+</section>

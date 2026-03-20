@@ -1,0 +1,55 @@
+---
+import SectionLabel from '../ui/SectionLabel.astro';
+import ProjectCard from '../ui/ProjectCard.astro';
+
+interface ProjectData {
+  id: string;
+  data: {
+    title: string;
+    description: string;
+    date: string;
+    category: string;
+    accent: string;
+    tech: string[];
+    thumbnail?: string;
+    demoVideo?: string;
+    duration?: string;
+    teamSize?: string;
+  };
+}
+
+interface Props {
+  projects: ProjectData[];
+}
+
+const { projects } = Astro.props;
+---
+<section id="projects" class="slide !min-h-0 py-20">
+  <div class="slide-content">
+    <SectionLabel text="Projets" />
+    <h2 class="reveal text-3xl sm:text-4xl font-bold font-heading mb-3">
+      Realisations<span class="text-accent-cyan">.</span>
+    </h2>
+    <p class="reveal text-text-secondary mb-10 max-w-xl">
+      Projets realises dans le cadre du BUT Informatique, mettant en oeuvre des competences techniques, transversales et humaines.
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 stagger-children">
+      {projects.map((project) => (
+        <ProjectCard
+          slug={project.id}
+          title={project.data.title}
+          description={project.data.description}
+          date={project.data.date}
+          category={project.data.category}
+          accent={project.data.accent}
+          tech={project.data.tech}
+          thumbnail={project.data.thumbnail}
+          demoVideo={project.data.demoVideo}
+          duration={project.data.duration}
+          teamSize={project.data.teamSize}
+        />
+      ))}
+    </div>
+  </div>
+</section>

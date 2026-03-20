@@ -1,0 +1,21 @@
+---
+interface Props {
+  status?: 'available' | 'busy' | 'offline';
+  label?: string;
+}
+
+const { status = 'available', label = 'Disponible' } = Astro.props;
+
+const statusColors = {
+  available: 'bg-green-500',
+  busy: 'bg-accent-orange',
+  offline: 'bg-text-secondary',
+};
+
+const dotColor = statusColors[status];
+---
+
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass text-sm font-mono">
+  <span class:list={["w-2.5 h-2.5 rounded-full animate-pulse-glow", dotColor]}></span>
+  <span class="text-text-secondary">{label}</span>
+</div>

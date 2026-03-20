@@ -1,0 +1,148 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { contact } from '../data/site';
+---
+
+<Layout title="Contact — Joachim Douillard" pageIndex={4}>
+  <span class="s-num" aria-hidden="true">05</span>
+  <div class="slide-inner contact-slide-inner stagger">
+
+    <div class="contact-layout">
+
+      <!-- Gauche : titre + description + privacy -->
+      <div class="contact-info">
+        <div class="s-head" style="margin-bottom: 1.25rem;">
+          <h2 class="s-title contact-heading">
+            {contact.heading[0]}<br />
+            <span style="color: var(--color-accent-pink);">{contact.heading[1]}</span>
+          </h2>
+          <span class="s-idx">05</span>
+        </div>
+
+        <p class="contact-desc">{contact.description}</p>
+
+        <div class="privacy-block">
+          <span class="c-kw">const</span> <span class="c-cl">privacy</span> = {'{'}<br />
+          &nbsp;&nbsp;<span class="c-prop">data</span>: <span class="c-str">["nom", "email", "objet", "message"]</span>,<br />
+          &nbsp;&nbsp;<span class="c-prop">storage</span>: <span class="c-str">"Netlify Forms · RGPD"</span>,<br />
+          &nbsp;&nbsp;<span class="c-prop">shared</span>: <span class="c-kw">false</span>,<br />
+          &nbsp;&nbsp;<span class="c-prop">purpose</span>: <span class="c-str">"contact_reply"</span><br />
+          {'}'};
+        </div>
+      </div>
+
+      <!-- Droite : formulaire terminal -->
+      <div class="contact-form-col">
+        <div class="form-terminal">
+          <div class="form-terminal-header">
+            <div class="terminal-dots"><span></span><span></span><span></span></div>
+            <span class="form-terminal-label">// new_message</span>
+          </div>
+
+          <form name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" class="contact-form">
+            <input type="hidden" name="form-name" value="contact" />
+            <p style="display:none"><label>Ne pas remplir : <input name="bot-field" /></label></p>
+            <div class="form-field">
+              <label class="form-label" for="c-name">nom</label>
+              <input class="form-input" type="text" id="c-name" name="name" required autocomplete="name" placeholder="Votre nom" />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="c-email">email</label>
+              <input class="form-input" type="email" id="c-email" name="email" required autocomplete="email" placeholder="votre@email.com" />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="c-subject">objet</label>
+              <input class="form-input" type="text" id="c-subject" name="subject" required placeholder="Objet du message" />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="c-msg">message</label>
+              <textarea class="form-textarea" id="c-msg" name="message" required rows="4" placeholder="Votre message..."></textarea>
+            </div>
+            <div class="form-error-msg" role="alert">Erreur lors de l'envoi — veuillez réessayer.</div>
+            <button type="submit" class="form-submit">Envoyer →</button>
+          </form>
+
+          <!-- Écran de confirmation -->
+          <div class="form-sent-screen" role="status" aria-live="polite">
+            <div class="form-sent-circle">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <p class="form-sent-lbl">// message_sent ✓</p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <footer class="contact-footer">
+      <span>© {new Date().getFullYear()} Joachim Douillard</span>
+      <span class="sep">·</span>
+      <span>Astro · Tailwind · Netlify</span>
+    </footer>
+
+  </div>
+</Layout>
+
+<script>
+  const DRAFT_KEY = 'portfolio-contact-draft';
+  const FIELDS = ['name', 'email', 'subject', 'message'] as const;
+
+  document.addEventListener('astro:page-load', () => {
+    const form    = document.querySelector<HTMLFormElement>('.contact-form');
+    const terminal = document.querySelector<HTMLElement>('.form-terminal');
+    if (!form || !terminal) return;
+
+    // Restore draft
+    try {
+      const draft = JSON.parse(localStorage.getItem(DRAFT_KEY) ?? '{}');
+      FIELDS.forEach(field => {
+        const el = form.querySelector<HTMLInputElement | HTMLTextAreaElement>(`[name="${field}"]`);
+        if (el && draft[field]) el.value = draft[field];
+      });
+    } catch {}
+
+    // Save draft on each keystroke
+    form.addEventListener('input', () => {
+      const data: Record<string, string> = {};
+      FIELDS.forEach(field => {
+        const el = form.querySelector<HTMLInputElement | HTMLTextAreaElement>(`[name="${field}"]`);
+        if (el) data[field] = el.value;
+      });
+      try { localStorage.setItem(DRAFT_KEY, JSON.stringify(data)); } catch {}
+      // Clear error state when user edits
+      terminal.classList.remove('is-error');
+    });
+
+    // AJAX submit → Netlify Forms
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      terminal.classList.remove('is-error');
+      terminal.classList.add('is-sending');
+
+      try {
+        const params = new URLSearchParams();
+        (new FormData(form)).forEach((v, k) => params.append(k, v.toString()));
+
+        const res = await fetch(window.location.pathname, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: params.toString(),
+        });
+
+        terminal.classList.remove('is-sending');
+        if (res.ok) {
+          terminal.classList.add('is-success');
+          try { localStorage.removeItem(DRAFT_KEY); } catch {}
+        } else {
+          terminal.classList.add('is-error');
+        }
+      } catch {
+        terminal.classList.remove('is-sending');
+        terminal.classList.add('is-error');
+      }
+    });
+  });
+</script>

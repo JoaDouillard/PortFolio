@@ -1,0 +1,46 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { hero } from '../data/site';
+
+const accentColor: Record<string, string> = {
+  cyan:   'var(--color-accent-cyan)',
+  purple: 'var(--color-accent-purple)',
+  pink:   'var(--color-accent-pink)',
+  orange: 'var(--color-accent-orange)',
+};
+---
+
+<Layout title="Joachim Douillard — Portfolio" pageIndex={0}>
+  <span class="s-num" aria-hidden="true">01</span>
+  <div class="slide-inner stagger justify-center gap-0">
+
+    <p class="hero-eyebrow">Bonjour, je suis</p>
+
+    <h1 class="hero-name">
+      {hero.name}<br />
+      <span class="trail">{hero.surname}<span class="animate-blink">_</span></span>
+    </h1>
+
+    <div class="hero-roles">
+      {hero.roles.map(r => (
+        <span class="role" style={`border-color: ${accentColor[r.accent]}44`}>
+          <span style={`color: ${accentColor[r.accent]}`}>&gt; </span>{r.label}
+        </span>
+      ))}
+    </div>
+
+    <div class="hero-status">
+      <span class="pulse"></span>
+      {hero.status}
+    </div>
+
+    <div class="hero-cta">
+      <a href="/projects" class="btn-fill" style="view-transition-name: hero-cta">
+        Voir mes projets <span>→</span>
+      </a>
+      <a href="/CV.pdf" target="_blank" rel="noopener" class="btn-outline">
+        <span>↓</span> Télécharger CV
+      </a>
+    </div>
+  </div>
+</Layout>

@@ -1,0 +1,219 @@
+---
+import '../styles/global.css';
+import { ViewTransitions } from 'astro:transitions';
+
+const NAV = [
+  { href: '/',         label: 'Accueil',      id: 'hero'     },
+  { href: '/about',    label: 'Profil',        id: 'about'    },
+  { href: '/projects', label: 'Projets',       id: 'projects' },
+  { href: '/skills',   label: 'Compétences',   id: 'skills'   },
+  { href: '/contact',  label: 'Contact',       id: 'contact'  },
+];
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  pageIndex?: number; // 0-4 pour pages portfolio, undefined pour pages projet
+}
+
+const {
+  title,
+  description = "Portfolio de Joachim Douillard — Developpeur Web & Logiciel",
+  ogImage = "/images/favicon/web-app-manifest-512x512.png",
+  pageIndex,
+} = Astro.props;
+
+const isPortfolioPage = pageIndex !== undefined;
+const TOTAL = NAV.length;
+const pct = isPortfolioPage ? (TOTAL <= 1 ? 100 : (pageIndex! / (TOTAL - 1)) * 100) : 0;
+const prevHref = isPortfolioPage && pageIndex! > 0 ? NAV[pageIndex! - 1].href : null;
+const nextHref = isPortfolioPage && pageIndex! < TOTAL - 1 ? NAV[pageIndex! + 1].href : null;
+const pageId = isPortfolioPage ? NAV[pageIndex!]?.id : undefined;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+
+const siteUrl = 'https://joachim-douillard.netlify.app';
+const jsonLdWebsite = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Joachim Douillard — Portfolio',
+  url: siteUrl,
+  description: 'Portfolio de Joachim Douillard, développeur web et logiciel, étudiant BUT3 Informatique IUT Clermont Auvergne.',
+  author: { '@type': 'Person', name: 'Joachim Douillard', url: siteUrl },
+};
+const jsonLdPerson = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Joachim Douillard',
+  url: siteUrl,
+  jobTitle: 'Développeur Web & Logiciel',
+  description: 'Étudiant en 3e année de BUT Informatique à l\'IUT Clermont Auvergne. Développeur fullstack (Symfony, React) et logiciel (C++, Unity).',
+  alumniOf: { '@type': 'EducationalOrganization', name: 'IUT Clermont Auvergne' },
+  knowsAbout: ['PHP', 'Symfony', 'React', 'TypeScript', 'C++', 'C#', 'Unity', 'SQL'],
+  sameAs: ['https://github.com/JoaDouillard', 'https://linkedin.com/in/joachim-douillard'],
+};
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png" />
+    <link rel="manifest" href="/images/favicon/site.webmanifest" />
+    <meta name="msapplication-TileColor" content="#04030a" />
+    <meta name="theme-color" content="#04030a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLdWebsite)} />
+    {pageIndex === 0 && <script type="application/ld+json" set:html={JSON.stringify(jsonLdPerson)} />}
+    <ViewTransitions />
+  </head>
+  <body data-page={pageId}>
+    <div id="dot-grid" aria-hidden="true"></div>
+
+    {isPortfolioPage && (
+      <>
+        <header id="hdr">
+          <a href="/" class="logo" aria-label="Accueil">
+            <span class="logo-tag"><span class="logo-tag-b">&lt;</span><span class="logo-tag-n">JD</span><span class="logo-tag-b">/&gt;</span></span>
+            <span class="logo-text">Joachim Douillard</span>
+          </a>
+          <nav id="hdr-center" aria-label="Navigation principale">
+            {NAV.map((item, i) => (
+              <a href={item.href} class:list={['nav-item', { on: i === pageIndex }]}>
+                {item.label}
+              </a>
+            ))}
+          </nav>
+          <div id="hdr-socials">
+            <a href="https://github.com/JoaDouillard" target="_blank" rel="noopener" class="hdr-social-btn" aria-label="GitHub">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+              <span class="btn-label">GitHub</span>
+            </a>
+            <a href="https://www.linkedin.com/in/joachim-douillard" target="_blank" rel="noopener" class="hdr-social-btn" aria-label="LinkedIn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              <span class="btn-label">LinkedIn</span>
+            </a>
+          </div>
+        </header>
+
+        <div id="dots" aria-label="Navigation par page">
+          {NAV.map((item, i) => (
+            <a href={item.href} class:list={['dot', { on: i === pageIndex }]} aria-label={item.label}>
+              <span class="dot-label">{item.label}</span>
+            </a>
+          ))}
+        </div>
+
+        <div id="ctr">
+          <em>{String(pageIndex! + 1).padStart(2, '0')}</em> / {String(TOTAL).padStart(2, '0')}
+        </div>
+
+        <div id="arrows">
+          {prevHref
+            ? <a href={prevHref} class="arr" id="arr-up" aria-label="Page précédente">↑</a>
+            : <span class="arr arr--disabled" id="arr-up">↑</span>
+          }
+          {nextHref
+            ? <a href={nextHref} class="arr" id="arr-down" aria-label="Page suivante">↓</a>
+            : <span class="arr arr--disabled" id="arr-down">↓</span>
+          }
+        </div>
+
+        <div id="bar" style={`width: ${pct}%`}></div>
+
+        <main id="page-main">
+          <slot />
+        </main>
+
+        <script>
+          import { navigate } from 'astro:transitions/client';
+
+          const PAGES = ['/', '/about', '/projects', '/skills', '/contact'];
+
+          function curIdx(): number {
+            const p = location.pathname.replace(/\/$/, '') || '/';
+            return PAGES.indexOf(p);
+          }
+
+          function goTo(href: string) {
+            const cur = curIdx();
+            const tgt = PAGES.indexOf(href);
+            if (cur !== -1 && tgt !== -1 && cur !== tgt) {
+              document.documentElement.dataset.navDir = tgt > cur ? 'down' : 'up';
+            }
+            navigate(href);
+          }
+
+          document.addEventListener('astro:before-preparation', (e) => {
+            const ev = e as any;
+            const to = ev.to?.pathname?.replace(/\/$/, '') || '/';
+            const cur = curIdx();
+            const tgt = PAGES.indexOf(to);
+            if (cur !== -1 && tgt !== -1 && cur !== tgt) {
+              document.documentElement.dataset.navDir = tgt > cur ? 'down' : 'up';
+            }
+          });
+
+          document.addEventListener('astro:after-swap', () => {
+            delete document.documentElement.dataset.navDir;
+          });
+
+          document.addEventListener('keydown', (e) => {
+            const idx = curIdx();
+            if (idx === -1) return; // page projet — touches libres
+            if (['ArrowDown', 'PageDown'].includes(e.key)) {
+              e.preventDefault();
+              if (idx < PAGES.length - 1) goTo(PAGES[idx + 1]);
+            }
+            if (['ArrowUp', 'PageUp'].includes(e.key)) {
+              e.preventDefault();
+              if (idx > 0) goTo(PAGES[idx - 1]);
+            }
+          });
+
+          let wheelLock = false;
+          document.addEventListener('wheel', (e) => {
+            const idx = curIdx();
+            if (idx === -1) return; // page projet — scroll normal autorisé
+            e.preventDefault();
+            if (wheelLock) return;
+            wheelLock = true;
+            if (e.deltaY > 30 && idx < PAGES.length - 1) goTo(PAGES[idx + 1]);
+            else if (e.deltaY < -30 && idx > 0) goTo(PAGES[idx - 1]);
+            setTimeout(() => { wheelLock = false; }, 700);
+          }, { passive: false });
+
+          let touchStartY = 0;
+          document.addEventListener('touchstart', (e) => { touchStartY = e.touches[0].clientY; }, { passive: true });
+          document.addEventListener('touchend', (e) => {
+            const diff = touchStartY - e.changedTouches[0].clientY;
+            const idx = curIdx();
+            if (Math.abs(diff) > 50) {
+              if (diff > 0 && idx >= 0 && idx < PAGES.length - 1) goTo(PAGES[idx + 1]);
+              else if (diff < 0 && idx > 0) goTo(PAGES[idx - 1]);
+            }
+          }, { passive: true });
+        </script>
+      </>
+    )}
+
+    {!isPortfolioPage && <slot />}
+  </body>
+</html>

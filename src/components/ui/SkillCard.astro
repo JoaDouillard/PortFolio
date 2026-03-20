@@ -1,0 +1,37 @@
+---
+import Icon from '../icons/Icon.astro';
+
+interface Props {
+  title: string;
+  icon: string;
+  accent: string;
+  items: string[];
+}
+
+const { title, icon, accent, items } = Astro.props;
+
+const accentBg: Record<string, string> = {
+  cyan: 'bg-accent-cyan/10',
+  purple: 'bg-accent-purple/10',
+  pink: 'bg-accent-pink/10',
+  orange: 'bg-accent-orange/10',
+};
+
+const accentText: Record<string, string> = {
+  cyan: 'text-accent-cyan',
+  purple: 'text-accent-purple',
+  pink: 'text-accent-pink',
+  orange: 'text-accent-orange',
+};
+---
+<div class="glass rounded-2xl p-6 space-y-4">
+  <div class="flex items-center gap-2">
+    <div class:list={['w-8 h-8 rounded-lg flex items-center justify-center', accentBg[accent]]}>
+      <Icon name={icon} class:list={['w-4 h-4', accentText[accent]]} />
+    </div>
+    <h3 class="font-heading font-semibold text-sm">{title}</h3>
+  </div>
+  <div class="flex flex-wrap gap-2">
+    {items.map((item) => <span class="skill-tag">{item}</span>)}
+  </div>
+</div>

@@ -1,0 +1,31 @@
+---
+import Icon from '../icons/Icon.astro';
+
+interface Social {
+  name: string;
+  icon: string;
+  url: string;
+}
+
+interface Props {
+  links: Social[];
+  size?: 'sm' | 'md';
+}
+
+const { links, size = 'md' } = Astro.props;
+const padding = size === 'sm' ? 'p-2.5' : 'p-3';
+const iconSize = size === 'sm' ? 'w-5 h-5' : 'w-5 h-5';
+---
+<div class="flex gap-3">
+  {links.map((link) => (
+    <a
+      href={link.url}
+      target="_blank"
+      rel="noopener"
+      aria-label={link.name}
+      class:list={[padding, 'rounded-lg glass glass-hover cursor-pointer hover:border-accent-cyan/30 transition-colors']}
+    >
+      <Icon name={link.icon} class={iconSize} />
+    </a>
+  ))}
+</div>

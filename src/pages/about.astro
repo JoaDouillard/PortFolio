@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { about } from '../data/site';
+---
+
+<Layout title="Profil — Joachim Douillard" pageIndex={1}>
+  <span class="s-num" aria-hidden="true">02</span>
+  <div class="slide-inner about-slide-inner stagger">
+
+    <div class="about-photo-col">
+      <div class="about-photo-wrap">
+        <div class="about-photo-inner">
+          <img src={about.photo} alt={about.fullName} loading="lazy" />
+        </div>
+      </div>
+    </div>
+
+    <div class="about-content-col">
+      <div class="s-head">
+        <h2 class="s-title">Profil</h2>
+        <span class="s-idx">02</span>
+      </div>
+
+      <p class="about-bio">{about.bio[0]}</p>
+      <p class="about-bio" style="margin-bottom: 1.5rem;">{about.bio[1]}</p>
+
+      <div class="ppp-block">
+        <div class="ppp-label">Projet professionnel</div>
+        <p class="ppp-text">{about.ppp}</p>
+      </div>
+    </div>
+  </div>
+</Layout>

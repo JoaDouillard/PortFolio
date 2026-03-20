@@ -1,0 +1,93 @@
+# Joachim Douillard — Portfolio
+
+> Portfolio personnel de Joachim Douillard, étudiant en 3e année de BUT Informatique à l'IUT Clermont Auvergne (promotion 2023-2026). Ce site présente son profil, ses projets académiques et personnels, ses compétences techniques et ses coordonnées de contact.
+
+## À propos de Joachim Douillard
+
+Développeur web et logiciel en formation BUT Informatique. Spécialisé en développement fullstack (PHP/Symfony, React, TypeScript) et développement logiciel (C++, C#, Unity). Recherche une alternance pour mettre en pratique ses compétences dans un environnement professionnel.
+
+- Localisation : Clermont-Ferrand, France
+- Formation : BUT Informatique — IUT Clermont Auvergne (2023-2026)
+- Email : joachimdouillard@ik.me
+- GitHub : https://github.com/JoaDouillard
+- LinkedIn : https://linkedin.com/in/joachim-douillard
+- CV : /CV.pdf
+
+## Structure du site
+
+Portfolio construit avec Astro 5 (SSG), Tailwind CSS v4, hébergé sur Netlify. Navigation single-page entre 5 sections, avec pages de détail pour chaque projet.
+
+### Pages principales
+
+- `/` — Accueil : présentation, rôles (développeur web, développeur logiciel, technicien informatique), CTA vers projets et CV
+- `/about` — Profil : biographie, PPP (Projet Professionnel et Personnel), timeline de formation (BUT Informatique 2023-présent, Baccalauréat 2023)
+- `/projects` — Grille de tous les projets avec aperçu visuel, catégorie et technologies principales
+- `/skills` — Compétences : langages (PHP, JavaScript, TypeScript, C++, C#, Python, SQL, HTML/CSS), frameworks (Symfony, React, Astro, Unity, Qt, Tailwind CSS), outils (Git, GitHub, Docker, VS Code, Figma, Jira, Blender), méthodes (Agile/Scrum, TDD, MVC, REST API, CI/CD, Code Review). Numérique responsable. CV téléchargeable.
+- `/contact` — Formulaire de contact
+
+### Pages projet
+
+Chaque projet est accessible à `/projects/{slug}` et contient : contexte, objectifs, missions, étapes de réalisation, démo vidéo/image, compétences mobilisées (techniques, transversales, humaines), numérique responsable, conclusion réflexive BUT3.
+
+## Projets détaillés
+
+### 1. Projet Symfony — /projects/symfony
+
+Application fullstack de gestion d'événements musicaux. Backend Symfony 6 avec API RESTful documentée via Swagger UI, interface React 18 consommant l'API, authentification JWT, base de données SQLite, relations many-to-many entre entités.
+
+- Catégorie : Web — Semestre 3 BUT Informatique — 2024
+- Équipe : 2 personnes (Joachim Douillard + Alex Guigue)
+- Durée : 3 mois
+- Technologies principales : Symfony 6, PHP, SQLite, Twig, React, Vite.js
+- Outils : Doctrine ORM, Composer, Swagger UI, Git/GitHub, Bootstrap
+- Code source : https://github.com/JoaDouillard/SymfonyProject
+- Illustration 1 — /images/projects/project1/VignetteP1.webp : capture d'écran de l'interface principale de l'application
+- Illustration 2 — /images/projects/project1/DemoP1.webm : vidéo de démonstration des fonctionnalités (listing, filtrage, détails d'événements)
+- Illustration 3 — /images/projects/project1/DetailsP1.webm : vidéo des détails techniques (architecture API, endpoints Swagger)
+
+### 2. QuadTree — /projects/quadtree
+
+Implémentation d'une structure de données spatiale QuadTree en C++ moderne (C++17/20) avec approche TDD stricte (couverture > 90%). Application Qt de visualisation des gains de performance sur une simulation de particules. Complexité de recherche O(log n).
+
+- Catégorie : Logiciel — Semestre 3 BUT Informatique — 2025
+- Équipe : 2 personnes (Joachim Douillard + Mathieu Dumas)
+- Durée : 2 mois
+- Technologies principales : C++, Qt
+- Outils : Visual Studio, Qt Creator, CMake, Google Test, Clang-Tidy, CppCheck, Git/GitHub, Doxygen
+- Code source : https://github.com/JoaDouillard/QuadTree
+- Illustration 1 — /images/projects/project2/DemoP2.webm : vidéo de la simulation de particules Qt montrant les gains de performance
+- Illustration 2 — /images/projects/project2/DetailsP2.svg : schéma de l'architecture de la structure de données QuadTree (nœuds, quadrants, limites spatiales)
+
+### 3. The Verdant Sentinel — /projects/verdant-sentinel
+
+Jeu d'action-aventure solo en low poly développé avec Unity en équipe de 6. Univers forestier mystique, gameplay avec exploration/combat/crafting, cycle jour/nuit simulé, IA ennemis. Joachim : modéliseur 3D (Blender + 3DS Max) et référent inclusivité & écologie.
+
+- Catégorie : Jeu vidéo — Semestre 4 BUT Informatique — 2025
+- Équipe : 6 personnes
+- Durée : 4 mois
+- Technologies principales : Unity, C#, Blender, 3DS Max
+- Outils : Unity 2022, Jira, GitHub, VS Code
+- Lien de téléchargement : https://drive.google.com/file/d/1oqaX_V7OgIHJ3jqKby8K9ECvfV17MzMz/view
+- Illustration 1 — /images/projects/project3/VignetteP3.webp : screenshot du jeu montrant l'environnement forestier low poly
+
+### 4. Event Manager Client — /projects/event-manager
+
+Interface React (SPA) consommant l'API REST du projet Symfony précédent. Filtrage et tri dynamique des artistes et événements, navigation React Router, architecture microservices découplée (frontend indépendant du backend).
+
+- Catégorie : Web — Semestre 3 BUT Informatique — 2024
+- Équipe : 2 personnes (Joachim Douillard + Alex Guigue)
+- Durée : 1 mois
+- Technologies principales : React 18, Vite.js, React Router, Fetch API
+- Outils : ESLint, Git/GitHub, VS Code
+- Code source : https://github.com/GUIGUEAxel/React-SymfonyProject
+- Illustration 1 — /images/projects/project4/VignetteP4.webp : capture d'écran de l'interface de l'application (listing artistes avec filtres)
+
+## Fichiers de données du projet
+
+- `src/data/site.ts` — Toutes les données texte du portfolio (hero, about, skills, contact)
+- `src/content/projects/symfony.md` — Contenu complet du projet Symfony (frontmatter YAML : métadonnées, objectifs, missions, étapes, compétences + corps : réflexion personnelle BUT3)
+- `src/content/projects/quadtree.md` — Contenu complet du projet QuadTree
+- `src/content/projects/verdant-sentinel.md` — Contenu complet du projet The Verdant Sentinel
+- `src/content/projects/event-manager.md` — Contenu complet du projet Event Manager Client
+- `public/CV.pdf` — CV complet de Joachim Douillard (format PDF, téléchargeable)
+- `public/sitemap-index.xml` — Sitemap XML du site (généré par Astro)

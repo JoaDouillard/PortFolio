@@ -1,0 +1,171 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  showNav?: boolean;
+  slides?: { id: string; label: string }[];
+}
+
+const {
+  title,
+  description = "Portfolio de Joachim Douillard — Developpeur Web & Logiciel",
+  ogImage = "/images/favicon/web-app-manifest-512x512.png",
+  showNav = true,
+  slides = [],
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{title}</title>
+
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-96x96.png" />
+    <link rel="manifest" href="/images/favicon/site.webmanifest" />
+    <meta name="msapplication-TileColor" content="#0a0a0f" />
+    <meta name="theme-color" content="#0a0a0f" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-bg-primary text-text-primary">
+    <div class="dot-grid-bg" aria-hidden="true"></div>
+
+    {showNav && slides.length > 0 && (
+      <nav class="nav-dots" aria-label="Navigation des sections">
+        {slides.map((slide, i) => (
+          <button
+            class="nav-dot relative"
+            data-slide={slide.id}
+            aria-label={`Aller a ${slide.label}`}
+          >
+            <span class="nav-dot-label">{slide.label}</span>
+          </button>
+        ))}
+      </nav>
+    )}
+
+    <main class="relative z-10">
+      <slot />
+    </main>
+
+    <script>
+      function initPortfolio() {
+        // --- Scroll reveal ---
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+
+        document.querySelectorAll('.reveal, .reveal-left, .stagger-children').forEach((el) => {
+          revealObserver.observe(el);
+        });
+
+        // --- Nav dots active state ---
+        const dots = document.querySelectorAll('.nav-dot');
+        const slides = document.querySelectorAll('.slide[id]');
+
+        if (dots.length > 0 && slides.length > 0) {
+          const slideObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  const id = entry.target.id;
+                  dots.forEach((dot) => {
+                    const isActive = (dot as HTMLElement).dataset.slide === id;
+                    dot.classList.toggle('active', isActive);
+                  });
+                }
+              });
+            },
+            { threshold: 0.5 }
+          );
+
+          slides.forEach((slide) => slideObserver.observe(slide));
+
+          // Click to scroll
+          dots.forEach((dot) => {
+            dot.addEventListener('click', () => {
+              const targetId = (dot as HTMLElement).dataset.slide;
+              const target = document.getElementById(targetId || '');
+              if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+              }
+            });
+          });
+        }
+
+        // --- Keyboard navigation ---
+        let currentSlide = 0;
+        const slideElements = Array.from(slides);
+
+        document.addEventListener('keydown', (e) => {
+          if (slideElements.length === 0) return;
+          if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+            e.preventDefault();
+            currentSlide = Math.min(currentSlide + 1, slideElements.length - 1);
+            slideElements[currentSlide].scrollIntoView({ behavior: 'smooth' });
+          } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+            e.preventDefault();
+            currentSlide = Math.max(currentSlide - 1, 0);
+            slideElements[currentSlide].scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+
+        // Keep currentSlide synced with scroll
+        const syncObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const idx = slideElements.indexOf(entry.target as Element);
+                if (idx !== -1) currentSlide = idx;
+              }
+            });
+          },
+          { threshold: 0.5 }
+        );
+        slideElements.forEach((s) => syncObserver.observe(s));
+      }
+
+      initPortfolio();
+      document.addEventListener('astro:after-swap', initPortfolio);
+    </script>
+  </body>
+</html>

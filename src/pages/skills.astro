@@ -1,0 +1,77 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { about, skills } from '../data/site';
+---
+
+<Layout title="Compétences — Joachim Douillard" pageIndex={3}>
+  <span class="s-num" aria-hidden="true">04</span>
+  <div class="slide-inner skills-slide-inner stagger">
+
+    <div class="s-head" style="margin-bottom: 1.5rem;">
+      <h2 class="s-title">Compétences</h2>
+      <span class="s-idx">04</span>
+    </div>
+
+    <div class="skills-layout">
+
+      <!-- Colonne gauche : Formation -->
+      <div class="formation-col">
+        <div class="cv-label">// formation</div>
+        <div class="formation-timeline">
+          {about.timeline.map(item => (
+            <div class="formation-item">
+              <div class="formation-dot" style={`background: var(--color-accent-${item.accent}); box-shadow: 0 0 8px var(--color-accent-${item.accent})`}></div>
+              <div class="formation-body">
+                <div class="formation-year" style={`color: var(--color-accent-${item.accent})`}>{item.year}</div>
+                <div class="formation-label">{item.label}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="resp-block" style="margin-top: 1.5rem;">
+          <div class="resp-block-title">♻ Numérique responsable</div>
+          <div class="resp-block-grid">
+            <div class="resp-item">
+              <span class="resp-item-title">Performance</span>
+              <span class="resp-item-text">{skills.responsable.performance}</span>
+            </div>
+            <div class="resp-item">
+              <span class="resp-item-title">Accessibilité</span>
+              <span class="resp-item-text">{skills.responsable.accessibilite}</span>
+            </div>
+            <div class="resp-item">
+              <span class="resp-item-title">Éco-conception</span>
+              <span class="resp-item-text">{skills.responsable.ecoConception}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Colonne droite : Badges compétences -->
+      <div class="skills-extra-col">
+        <div class="skills-extra-label">// compétences clés</div>
+        <div class="skills-extra-grid">
+          {skills.categories.map(cat => (
+            <div class="skill-col">
+              <div class="skill-col-label">{cat.title}</div>
+              <div class="skill-badges">
+                {cat.items.map((item: string) => (
+                  <span class="skill-badge">{item}</span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Bouton téléchargement (pleine largeur, centré) -->
+      <div class="cv-download-row">
+        <a href="/CV.pdf" target="_blank" rel="noopener" class="cv-download-btn">
+          ↓ Télécharger le CV complet
+        </a>
+      </div>
+
+    </div>
+  </div>
+</Layout>

@@ -1,0 +1,50 @@
+---
+import Icon from '../icons/Icon.astro';
+import SectionLabel from '../ui/SectionLabel.astro';
+import SkillCard from '../ui/SkillCard.astro';
+import { skills } from '../../data/site';
+---
+<section id="skills" class="slide !min-h-0 py-20">
+  <div class="slide-content">
+    <SectionLabel text="Competences" />
+    <h2 class="reveal text-3xl sm:text-4xl font-bold font-heading mb-3">
+      Stack technique<span class="text-accent-purple">.</span>
+    </h2>
+    <p class="reveal text-text-secondary mb-10 max-w-xl">
+      Technologies et methodes maitrisees au fil des projets universitaires et personnels.
+    </p>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 stagger-children">
+      {skills.categories.map((cat) => (
+        <SkillCard title={cat.title} icon={cat.icon} accent={cat.accent} items={cat.items} />
+      ))}
+    </div>
+
+    <!-- Numerique responsable -->
+    <div class="reveal mt-10 glass rounded-2xl p-6">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-green-500/10 flex items-center justify-center">
+          <Icon name="globe" class="w-5 h-5 text-green-400" />
+        </div>
+        <div>
+          <h3 class="font-heading font-semibold">Numerique Responsable</h3>
+          <p class="text-text-muted text-xs font-mono">Engagements eco-conception</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-text-secondary">
+        <div class="space-y-1">
+          <p class="text-text-primary font-medium text-xs uppercase tracking-wide">Performance</p>
+          <p>{skills.responsable.performance}</p>
+        </div>
+        <div class="space-y-1">
+          <p class="text-text-primary font-medium text-xs uppercase tracking-wide">Accessibilite</p>
+          <p>{skills.responsable.accessibilite}</p>
+        </div>
+        <div class="space-y-1">
+          <p class="text-text-primary font-medium text-xs uppercase tracking-wide">Eco-conception</p>
+          <p>{skills.responsable.ecoConception}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
