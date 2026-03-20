@@ -20,6 +20,7 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+*.log
 
 # ============================================
 # ENVIRONMENT VARIABLES
@@ -28,6 +29,7 @@ pnpm-debug.log*
 .env.production
 .env.local
 .env.development
+.env.*.local
 
 # ============================================
 # EDITORS & IDE
@@ -38,11 +40,6 @@ pnpm-debug.log*
 *.swo
 
 # ============================================
-# AI / TOOLS
-# ============================================
-.claude/
-
-# ============================================
 # OS SPECIFIC
 # ============================================
 .DS_Store
@@ -50,18 +47,13 @@ Thumbs.db
 desktop.ini
 
 # ============================================
-# ANCIEN PROJET
+# WSL / WINDOWS ARTIFACTS
 # ============================================
-PortFolio_old/
+*:Zone.Identifier
 
 # ============================================
-# DOCUMENTS PERSONNELS / CONSIGNES
+# CLAUDE CODE / AI TOOLS
 # ============================================
-*.pdf
-consigne-portfolio-2025.pdf
-Consignes\ Portfolio\ -\ 2025.pdf
+.claude/
+CLAUDE.md
 
-# ============================================
-# FICHIERS SENSIBLES
-# ============================================
-CV.pdf
