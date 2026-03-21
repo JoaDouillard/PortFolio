@@ -1,13 +1,15 @@
 /**
- * Middleware Netlify → Discord
+ * Middleware Netlify Forms → Discord
  *
- * Netlify envoie ses notifications en application/x-www-form-urlencoded,
- * mais Discord attend du JSON. Cette fonction fait la conversion.
+ * Netlify envoie ses notifications de formulaire en JSON.
+ * Discord attend également du JSON mais dans un format différent (embeds).
+ * Cette fonction fait la conversion entre les deux formats.
  *
  * Configuration dans Netlify :
- *   Site configuration → Notifications → Outgoing webhook
- *   URL  : https://TON-SITE.netlify.app/.netlify/functions/discord-webhook
- *   Event: New form submission
+ *   Site configuration → Notifications → éditer la notification désactivée
+ *   Changer l'URL de : https://discord.com/api/webhooks/...
+ *   Vers             : https://TON-SITE.netlify.app/.netlify/functions/discord-webhook
+ *   → Sauvegarder réactive aussi la notification.
  *
  * Variable d'environnement à ajouter dans Netlify :
  *   Site configuration → Environment variables
@@ -25,11 +27,17 @@ exports.handler = async (event) => {
     return { statusCode: 500, body: "Missing configuration" };
   }
 
-  // Netlify envoie les données en x-www-form-urlencoded
-  const params = new URLSearchParams(event.body || "");
-  const data = Object.fromEntries(params.entries());
+  // Netlify envoie du JSON — les champs du formulaire sont dans .data ou .payload.data
+  let data = {};
+  try {
+    const body = JSON.parse(event.body || "{}");
+    data = body.payload?.data || body.data || {};
+  } catch (err) {
+    console.error("Failed to parse body:", err);
+    return { statusCode: 400, body: "Invalid body" };
+  }
 
-  const message = {
+  const discordPayload = {
     username: "Portfolio — Formulaire",
     embeds: [
       {
@@ -50,12 +58,12 @@ exports.handler = async (event) => {
   const response = await fetch(DISCORD_WEBHOOK_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(message),
+    body: JSON.stringify(discordPayload),
   });
 
   if (!response.ok) {
     const error = await response.text();
-    console.error("Discord error:", error);
+    console.error("Discord error:", response.status, error);
     return { statusCode: 500, body: "Erreur Discord" };
   }
 
