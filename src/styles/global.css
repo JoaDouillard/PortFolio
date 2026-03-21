@@ -160,14 +160,15 @@ body[data-page="contact"]  { background: radial-gradient(ellipse 65% 65% at 82% 
 .hdr-social-btn {
   display: flex; align-items: center; gap: .4rem;
   font-family: var(--font-mono); font-size: .74rem;
-  color: var(--color-text-muted); text-decoration: none;
+  color: var(--color-text-secondary); text-decoration: none;
   padding: .35rem .8rem;
-  border: 1px solid rgba(255,255,255,.08); border-radius: 5px;
+  border: 1px solid rgba(255,255,255,.15); border-radius: 5px;
+  background: rgba(255,255,255,.04);
   transition: all .2s ease;
 }
 .hdr-social-btn:hover {
-  color: #fff; border-color: rgba(139,92,246,.5);
-  background: rgba(139,92,246,.08);
+  color: #fff; border-color: rgba(139,92,246,.6);
+  background: rgba(139,92,246,.12);
 }
 
 @media (max-width: 640px) {
@@ -937,6 +938,10 @@ code, pre          { font-family: var(--font-mono); }
   padding: 0 clamp(1.5rem, 5vw, 5rem);
   display: flex; align-items: center; justify-content: space-between;
   gap: 1rem;
+  background: rgba(4, 3, 10, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255,255,255,.06);
 }
 .proj-back {
   display: flex; align-items: center; gap: .4rem; flex-shrink: 0;

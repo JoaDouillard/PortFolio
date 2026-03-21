@@ -97,16 +97,16 @@ const jsonLdProject = {
 
       <!-- Tech + tools strip -->
       <div class="proj-tech-strip">
+        <div class="proj-strip-row">
+          <span class="proj-strip-group-lbl">stack</span>
+          {d.tech.map((t: string) => <span class="proj-tech-tag">{t}</span>)}
+        </div>
         {d.tools && d.tools.length > 0 && (
           <div class="proj-strip-row">
             <span class="proj-strip-group-lbl">outils</span>
             {d.tools.map((t: string) => <span class="proj-tool-tag">{t}</span>)}
           </div>
         )}
-        <div class="proj-strip-row">
-          <span class="proj-strip-group-lbl">stack</span>
-          {d.tech.map((t: string) => <span class="proj-tech-tag">{t}</span>)}
-        </div>
       </div>
 
       <!-- Contexte -->

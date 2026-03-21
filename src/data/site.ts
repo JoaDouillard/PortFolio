@@ -32,7 +32,7 @@ export const about = {
   ppp: "Mon objectif est de devenir developpeur fullstack capable de concevoir des applications completes, du backend a l'interface utilisateur. Le BUT Informatique m'a apporte des bases solides en architecture logicielle, gestion de projet Agile et travail collaboratif. Je souhaite approfondir ces competences en alternance avant de poursuivre vers un poste de developpeur confirme.",
   timeline: [
     { year: '2023 — present', label: 'BUT Informatique — IUT Clermont Auvergne', accent: 'cyan' },
-    { year: '2023', label: 'Baccalaureat General — Specialites Maths & NSI', accent: 'purple' },
+    { year: '2023', label: 'Bac STI 2D — Lycee Paul-Lachartreuse', accent: 'purple' },
   ],
 };
 
