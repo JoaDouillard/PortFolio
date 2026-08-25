@@ -16,9 +16,15 @@ const projects = allProjects.sort((a, b) => (a.data.order || 0) - (b.data.order 
       <p class="s-subtitle">Réalisations universitaires et personnelles</p>
     </div>
 
+    <!--
+      data-astro-reload sur les cartes : chargement complet plutot qu'echange de DOM.
+      Lors d'un echange, les elements video sont adoptes depuis un document inerte et
+      leurs controles natifs (shadow DOM) restent non cables : le bouton lecture ne
+      repond plus jusqu'a un rechargement manuel de la page.
+    -->
     <div class="proj-grid">
       {projects.map(p => (
-        <a href={`/projects/${p.id}`} class="proj-card">
+        <a href={`/projects/${p.id}`} class="proj-card" data-astro-reload>
           <div class="proj-card-content">
             <div>
               <div class={`proj-cat ${p.data.accent}`}>{p.data.category}</div>
