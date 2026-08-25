@@ -63,12 +63,10 @@ const jsonLdProject = {
     <!-- Hero -->
     <div class="proj-hero">
       <div class="proj-hero-bg">
-        {d.demoVideo ? (
-          /* La video passe devant : la vignette sert de poster, donc l'image s'affiche
-             instantanement puis la demo s'anime en fond de hero. */
-          <video src={d.demoVideo} poster={d.thumbnail} class="proj-hero-img" autoplay muted loop playsinline />
-        ) : d.thumbnail ? (
-          <img src={d.thumbnail} alt={d.title} class="proj-hero-img" />
+        {/* Fond de hero volontairement fixe : une image qui illustre sans bouger.
+            Les videos restent dans les sections // demo et // details. */}
+        {d.thumbnail ? (
+          <img src={d.thumbnail} alt={d.title} class="proj-hero-img" decoding="async" fetchpriority="high" />
         ) : (
           <div class="proj-hero-placeholder"></div>
         )}
@@ -182,7 +180,7 @@ const jsonLdProject = {
                 <track kind="captions" />
               </video>
             ) : (
-              <img src={d.detailsMedia} alt={`Détails — ${d.title}`} loading="lazy" />
+              <img src={d.detailsMedia} alt={`Détails — ${d.title}`} decoding="async" />
             )}
           </div>
         </section>

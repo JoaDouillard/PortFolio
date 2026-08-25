@@ -318,37 +318,6 @@ body[data-page="contact"]  { background: radial-gradient(ellipse 65% 65% at 82% 
   display: flex; gap: .6rem; margin-top: 1.5rem; padding: 0 1.25rem;
 }
 
-@media (max-width: 768px) {
-  /* La page cesse d'etre un ecran fige : elle redevient un document qui defile. */
-  html:has(#page-main), body:has(#page-main) { overflow-y: auto; height: auto; }
-  #page-main {
-    position: static; overflow: visible;
-    display: block; min-height: 100dvh;
-  }
-  .slide-inner {
-    height: auto; max-width: 100%;
-    justify-content: flex-start;
-    padding-top: calc(var(--hdr-h) + 1.75rem);
-    padding-bottom: 3.5rem;
-  }
-  /* Ces sections geraient leur propre debordement, inutile une fois la page scrollable */
-  .contact-slide-inner, .skills-slide-inner, .about-slide-inner { overflow-y: visible; }
-  .contact-footer { position: static; margin-top: 2.5rem; }
-
-  /* Le contenu passe sous l'entete : il lui faut un fond pour rester lisible */
-  #hdr {
-    background: color-mix(in srgb, var(--color-bg-primary) 88%, transparent);
-    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(255,255,255,.07);
-  }
-
-  /* Reperes propres a la navigation par ecrans, sans objet ici */
-  #dots, #arrows, #ctr { display: none; }
-  #hdr-center, #hdr-socials { display: none; }
-  #burger { display: flex; }
-  #mnav { display: flex; }
-}
-
 /* Menu ouvert : on fige le defilement derriere le panneau.
    Le :has(#page-main) est indispensable ici, sinon la regle qui rend la page
    defilable sur mobile l'emporte en specificite. */
@@ -1430,4 +1399,73 @@ code, pre          { font-family: var(--font-mono); }
   background: rgba(0,229,184,.12);
   border-color: rgba(0,229,184,.6);
   box-shadow: 0 0 20px rgba(0,229,184,.15);
+}
+
+/* ============================================
+   MODE MOBILE (<= 768px)
+   Place en fin de feuille a dessein : plusieurs regles de base
+   (.proj-card, .about-photo-col) ont la meme specificite et
+   l'emporteraient si ce bloc arrivait avant.
+   ============================================ */
+
+@media (max-width: 768px) {
+  /* La page cesse d'etre un ecran fige : elle redevient un document qui defile. */
+  html:has(#page-main), body:has(#page-main) { overflow-y: auto; height: auto; }
+  #page-main {
+    position: static; overflow: visible;
+    display: block; min-height: 100dvh;
+  }
+  .slide-inner {
+    height: auto; min-height: 100dvh; max-width: 100%;
+    justify-content: center;
+    padding-top: calc(var(--hdr-h) + 1.75rem);
+    padding-bottom: 3.5rem;
+  }
+  /* Ces sections geraient leur propre debordement, inutile une fois la page scrollable */
+  .contact-slide-inner, .skills-slide-inner, .about-slide-inner { overflow-y: visible; }
+  .contact-footer { position: static; margin-top: 2.5rem; }
+
+  /* Le contenu passe sous l'entete : il lui faut un fond pour rester lisible */
+  #hdr {
+    background: color-mix(in srgb, var(--color-bg-primary) 88%, transparent);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,.07);
+  }
+
+  /* Reperes propres a la navigation par ecrans, sans objet ici */
+  #dots, #arrows, #ctr { display: none; }
+  #hdr-center, #hdr-socials { display: none; }
+  #burger { display: flex; }
+  #mnav { display: flex; }
+
+  /* --- Cartes projet : elles restaient scindees en deux colonnes de 162px,
+         illisibles a cette largeur. On empile, illustration au-dessus. --- */
+  .proj-card {
+    grid-template-columns: 1fr;
+    height: auto !important;   /* neutralise l'egalisation JS des hauteurs */
+  }
+  .proj-card-thumb {
+    order: -1;
+    aspect-ratio: 16 / 10;
+    border-left: none;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+    border-radius: 10px 10px 0 0;
+  }
+  .proj-card-content { padding: 1.15rem 1.15rem 1.35rem; gap: .9rem; }
+  .proj-grid { gap: 1.15rem; }
+  .card-hint { display: none; }
+
+  /* --- Photo de profil : masquee sous 900px faute de place dans l'ancien
+         modele fige. La page defile desormais, on peut la remontrer. --- */
+  .about-photo-col { display: block; }
+  .about-photo-wrap {
+    aspect-ratio: 4 / 3;
+    max-height: 230px;
+    max-width: 100%;
+  }
+  .about-photo-inner img { object-position: center 22%; }
+
+  /* --- Respiration generale --- */
+  .s-head { margin-bottom: 1.25rem; }
+  .contact-footer { padding-left: 1.5rem; padding-right: 1.5rem; }
 }

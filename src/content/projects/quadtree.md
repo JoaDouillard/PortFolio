@@ -57,6 +57,7 @@ tools:
   - "CppCheck"
   - "Git + GitHub"
   - "Doxygen"
+thumbnail: "/images/projects/project2/VignetteP2.webp"
 demoVideo: "/images/projects/project2/DemoP2.webm"
 detailsMedia: "/images/projects/project2/DetailsP2.svg"
 ---

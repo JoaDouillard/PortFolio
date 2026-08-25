@@ -44,10 +44,16 @@ const projects = allProjects.sort((a, b) => (a.data.order || 0) - (b.data.order 
           </div>
 
           <div class="proj-card-thumb">
-            {p.data.thumbnail ? (
-              <img src={p.data.thumbnail} alt={p.data.title} loading="lazy" />
-            ) : p.data.demoVideo ? (
-              <video src={`${p.data.demoVideo}#t=0.5`} muted loop playsinline preload="metadata" />
+            {/* Une demo existe -> apercu anime au survol, la vignette servant d'image
+                fixe via poster. Sinon on retombe sur la vignette seule. */}
+            {p.data.demoVideo ? (
+              <video
+                src={`${p.data.demoVideo}#t=0.5`}
+                poster={p.data.thumbnail}
+                muted loop playsinline preload="metadata"
+              />
+            ) : p.data.thumbnail ? (
+              <img src={p.data.thumbnail} alt={p.data.title} decoding="async" />
             ) : (
               <div class="no-thumb">no preview</div>
             )}
@@ -72,10 +78,14 @@ const projects = allProjects.sort((a, b) => (a.data.order || 0) - (b.data.order 
       card.addEventListener('mouseleave', () => { video.pause(); video.currentTime = 0.5; });
     });
 
-    // Equal card heights
+    // Equal card heights — sans objet sur mobile, ou les cartes sont empilees
     const equalize = () => {
       const cards = document.querySelectorAll<HTMLElement>('.proj-card');
       if (!cards.length) return;
+      if (window.matchMedia('(max-width: 768px)').matches) {
+        cards.forEach(c => { c.style.height = ''; });
+        return;
+      }
       cards.forEach(c => { c.style.height = ''; });
       const max = Math.max(...Array.from(cards).map(c => c.offsetHeight));
       cards.forEach(c => { c.style.height = max + 'px'; });
