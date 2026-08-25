@@ -27,7 +27,7 @@ L'identite visuelle est un theme sombre terminal/dev avec accents colores (cyan,
 | Netlify | — | Hebergement statique + CDN |
 | Formspree | — | Backend formulaire contact |
 
-**Pas de git initialise pour l'instant.** L'utilisateur n'a pas encore demande de configurer git.
+**Git initialise**, branche principale `main`. Travaux en cours sur la branche `amelioration-lisibilite-medias`.
 
 ---
 
@@ -56,28 +56,12 @@ portfolio/
 │   ├── layouts/
 │   │   ├── Layout.astro       # Shell HTML de base (head, fonts, nav dots, scripts)
 │   │   └── ProjectLayout.astro # Template UNIQUE pour toutes les pages projet
-│   ├── pages/
-│   │   ├── index.astro        # ~20 lignes : assemble les 5 slides
+│   ├── pages/             # markup en ligne, pas de composants partages
+│   │   ├── index.astro    /  about.astro  /  skills.astro  /  contact.astro
+│   │   ├── 404.astro
 │   │   └── projects/
-│   │       └── [...slug].astro # ~19 lignes : assemble ProjectLayout + contenu .md
-│   ├── components/
-│   │   ├── icons/
-│   │   │   └── Icon.astro     # Composant unique pour tous les SVG (prop name)
-│   │   ├── slides/            # 5 slides de la page index
-│   │   │   ├── HeroSlide.astro
-│   │   │   ├── AboutSlide.astro
-│   │   │   ├── ProjectsSlide.astro
-│   │   │   ├── SkillsSlide.astro
-│   │   │   └── ContactSlide.astro
-│   │   └── ui/                # 8 composants UI reutilisables
-│   │       ├── SectionLabel.astro
-│   │       ├── StatusBadge.astro
-│   │       ├── SocialLinks.astro
-│   │       ├── Timeline.astro
-│   │       ├── ProjectCard.astro
-│   │       ├── SkillCard.astro
-│   │       ├── ContactForm.astro
-│   │       └── PrivacyBlock.astro
+│   │       ├── index.astro
+│   │       └── [...slug].astro
 │   ├── scripts/
 │   │   ├── navigation.ts      # Nav dots + clavier (ArrowUp/Down, PageUp/Down)
 │   │   └── reveal.ts          # Scroll reveal (IntersectionObserver)
@@ -91,7 +75,7 @@ portfolio/
 ## Design system
 
 ### Navigation
-- **Single-page scroll-snap** : 5 sections fullscreen (hero, about, projects, skills, contact)
+- **Multi-pages** : 5 pages plein ecran (/, /about, /projects, /skills, /contact) enchainees par View Transitions Astro
 - **Nav dots** fixes a droite avec labels au hover
 - **Navigation clavier** : ArrowUp/Down, PageUp/Down
 - Pages projet : animation "lift-up" a l'entree, bouton retour vers `/#projects`
@@ -99,16 +83,16 @@ portfolio/
 ### Palette (definie dans `global.css` via `@theme`)
 | Token | Valeur | Usage |
 |-------|--------|-------|
-| `bg-primary` | `#0a0a0f` | Fond principal |
-| `bg-surface` | `#111118` | Cards, surfaces |
-| `bg-elevated` | `#1a1a2e` | Elements sureleves |
+| `bg-primary` | `#12101f` | Fond principal |
+| `bg-surface` | `#1c1930` | Cards, surfaces |
+| `bg-elevated` | `#272242` | Elements sureleves |
 | `accent-cyan` | `#00ffcc` | CTA primaires, highlights |
 | `accent-purple` | `#a855f7` | Elements secondaires |
 | `accent-orange` | `#f59e0b` | Avertissements, categorie outils |
 | `accent-pink` | `#ec4899` | Decoratifs, contact |
 | `text-primary` | `#e2e8f0` | Texte principal |
 | `text-secondary` | `#94a3b8` | Texte secondaire |
-| `text-muted` | `#64748b` | Texte discret |
+| `text-muted` | `#8b93a7` | Texte discret (remonte pour passer WCAG AA) |
 
 ### Typographie (Google Fonts)
 - **Headings** : Space Grotesk (font-heading)
@@ -186,7 +170,7 @@ npm run build    # Build de production → dist/
 npm run preview  # Preview du build local
 ```
 
-Le build genere actuellement **5 pages** :
+Le build genere actuellement **10 pages** :
 - `/index.html` (page index, 5 slides)
 - `/projects/symfony/index.html`
 - `/projects/quadtree/index.html`
@@ -203,32 +187,9 @@ Le build genere actuellement **5 pages** :
 | `Layout.astro` | Shell HTML (head, body, nav dots, scripts) | `title`, `description`, `showNav`, `slides` |
 | `ProjectLayout.astro` | Template page projet (header fixe, hero, grille contenu, sidebar) | Toutes les props du frontmatter .md |
 
-### Slides (page index)
-| Composant | Section | Donnees depuis |
-|-----------|---------|----------------|
-| `HeroSlide.astro` | Accueil avec nom, roles types, CTA | `site.ts → hero` |
-| `AboutSlide.astro` | Profil, bio, PPP, timeline | `site.ts → about` |
-| `ProjectsSlide.astro` | Grille de cards projets | `getCollection('projects')` (prop) |
-| `SkillsSlide.astro` | Competences par categorie + numerique responsable | `site.ts → skills` |
-| `ContactSlide.astro` | Formulaire + infos contact | `site.ts → contact, socials` |
-
-### UI reutilisables
-| Composant | Role | Props |
-|-----------|------|-------|
-| `Icon.astro` | Rendu SVG par nom | `name` (string), `class` |
-| `SectionLabel.astro` | En-tete de section avec prefixe `// ` | `text` |
-| `StatusBadge.astro` | Badge vert pulse avec texte | `text` |
-| `SocialLinks.astro` | Liens icones GitHub/LinkedIn | `links` (array) |
-| `Timeline.astro` | Timeline verticale avec dots colores | `items` (array) |
-| `ProjectCard.astro` | Card projet avec hover preview | Props du projet |
-| `SkillCard.astro` | Card competences par categorie | `title`, `icon`, `accent`, `items` |
-| `ContactForm.astro` | Formulaire Formspree terminal-style | `action` (URL) |
-| `PrivacyBlock.astro` | Block privacy policy style code | — |
-
-### Icones disponibles (Icon.astro `name` prop)
-`arrow-left`, `arrow-right`, `check`, `chevron-down`, `clipboard`, `code`,
-`download`, `external`, `github`, `globe`, `layout`, `linkedin`, `location`,
-`mail`, `menu`, `settings`, `x`
+> **Note** : il n'y a plus de dossier `src/components/`. Les 14 composants (5 slides,
+> 8 composants UI, Icon.astro) etaient orphelins — aucune page ne les importait — et ont
+> ete supprimes. Chaque page porte son propre markup.
 
 ---
 

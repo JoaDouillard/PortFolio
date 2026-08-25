@@ -47,7 +47,7 @@ const projects = allProjects.sort((a, b) => (a.data.order || 0) - (b.data.order 
             {p.data.thumbnail ? (
               <img src={p.data.thumbnail} alt={p.data.title} loading="lazy" />
             ) : p.data.demoVideo ? (
-              <video src={p.data.demoVideo} muted loop playsinline preload="metadata" />
+              <video src={`${p.data.demoVideo}#t=0.5`} muted loop playsinline preload="metadata" />
             ) : (
               <div class="no-thumb">no preview</div>
             )}
@@ -68,7 +68,8 @@ const projects = allProjects.sort((a, b) => (a.data.order || 0) - (b.data.order 
       const card = video.closest('.proj-card');
       if (!card) return;
       card.addEventListener('mouseenter', () => video.play().catch(() => {}));
-      card.addEventListener('mouseleave', () => { video.pause(); video.currentTime = 0; });
+      // 0.5s = la frame servant d'image d'attente (cf. fragment #t= sur le src)
+      card.addEventListener('mouseleave', () => { video.pause(); video.currentTime = 0.5; });
     });
 
     // Equal card heights

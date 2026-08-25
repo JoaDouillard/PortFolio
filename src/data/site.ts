@@ -5,7 +5,7 @@
 export const hero = {
   name: "Joachim",
   surname: "Douillard",
-  status: "Disponible pour alternance",
+  status: "Disponible pour un poste",
   roles: [
     { label: "developpeur_web", accent: "cyan" },
     { label: "developpeur_logiciel", accent: "purple" },
@@ -22,17 +22,17 @@ export const about = {
   fullName: "Joachim Douillard",
   info: {
     localisation: "Clermont-Ferrand",
-    formation: "BUT Informatique (3e annee)",
-    statut: "Recherche alternance",
+    formation: "BUT Informatique — termine",
+    statut: "En recherche d'emploi",
   },
   bio: [
-    "Actuellement en 3e annee de BUT Informatique a l'IUT Clermont Auvergne, je suis passionne par le developpement web et logiciel. Mon parcours m'a permis de travailler sur des projets varies allant du fullstack web au jeu video en passant par l'algorithmique avancee en C++.",
-    "Je recherche une alternance pour mettre en pratique mes competences dans un environnement professionnel stimulant, tout en poursuivant ma formation.",
+    "Au terme de mon BUT Informatique a l'IUT Clermont Auvergne, je suis passionne par le developpement web et logiciel. Mon parcours m'a permis de travailler sur des projets varies allant du fullstack web au jeu video en passant par l'algorithmique avancee en C++.",
+    "Je recherche aujourd'hui un poste de developpeur pour mettre en pratique mes competences dans un environnement professionnel stimulant et continuer a progresser au contact d'une equipe.",
   ],
-  ppp: "Mon objectif est de devenir developpeur fullstack capable de concevoir des applications completes, du backend a l'interface utilisateur. Le BUT Informatique m'a apporte des bases solides en architecture logicielle, gestion de projet Agile et travail collaboratif. Je souhaite approfondir ces competences en alternance avant de poursuivre vers un poste de developpeur confirme.",
+  ppp: "Mon objectif est de devenir developpeur fullstack capable de concevoir des applications completes, du backend a l'interface utilisateur. Le BUT Informatique m'a apporte des bases solides en architecture logicielle, gestion de projet Agile et travail collaboratif. Je souhaite aujourd'hui approfondir ces competences sur des projets concrets, au sein d'une equipe, pour evoluer vers un poste de developpeur confirme.",
   timeline: [
     {
-      year: "2023 — present",
+      year: "2023 — 2026",
       label: "BUT Informatique — IUT Clermont Auvergne",
       accent: "cyan",
     },
@@ -101,7 +101,7 @@ export const skills = {
 export const contact = {
   heading: ["Travaillons", "ensemble"],
   description:
-    "Interesse par mon profil ? N'hesitez pas a me contacter pour discuter d'une opportunite d'alternance ou de collaboration.",
+    "Interesse par mon profil ? N'hesitez pas a me contacter pour discuter d'une opportunite professionnelle ou d'une collaboration.",
   email: "joachimdouillard@ik.me",
   location: "Clermont-Ferrand, France",
 };

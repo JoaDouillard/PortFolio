@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://joachim-douillard.netlify.app',
+  site: 'https://joachimdouillard.netlify.app',
   output: 'static',
   devToolbar: { enabled: false },
   prefetch: {

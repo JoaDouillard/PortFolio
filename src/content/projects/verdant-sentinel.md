@@ -6,6 +6,8 @@ tech: ["Unity", "C#", "Blender", "3DS Max"]
 category: "game"
 accent: "pink"
 thumbnail: "/images/projects/project3/VignetteP3.webp"
+demoVideo: "/images/projects/project3/DemoP3.webm"
+detailsMedia: "/images/projects/project3/DetailsP3.webp"
 github: "https://drive.google.com/file/d/1oqaX_V7OgIHJ3jqKby8K9ECvfV17MzMz/view?usp=sharing"
 description: "Jeu d'action-aventure en solo développé en équipe de 6 avec Unity, dans un univers forestier mystique en low poly."
 order: 3

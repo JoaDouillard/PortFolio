@@ -32,13 +32,13 @@ const nextHref = isPortfolioPage && pageIndex! < TOTAL - 1 ? NAV[pageIndex! + 1]
 const pageId = isPortfolioPage ? NAV[pageIndex!]?.id : undefined;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
-const siteUrl = 'https://joachim-douillard.netlify.app';
+const siteUrl = 'https://joachimdouillard.netlify.app';
 const jsonLdWebsite = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: 'Joachim Douillard — Portfolio',
   url: siteUrl,
-  description: 'Portfolio de Joachim Douillard, développeur web et logiciel, étudiant BUT3 Informatique IUT Clermont Auvergne.',
+  description: 'Portfolio de Joachim Douillard, développeur web et logiciel, diplômé du BUT Informatique de l’IUT Clermont Auvergne.',
   author: { '@type': 'Person', name: 'Joachim Douillard', url: siteUrl },
 };
 const jsonLdPerson = {
@@ -47,7 +47,7 @@ const jsonLdPerson = {
   name: 'Joachim Douillard',
   url: siteUrl,
   jobTitle: 'Développeur Web & Logiciel',
-  description: 'Étudiant en 3e année de BUT Informatique à l\'IUT Clermont Auvergne. Développeur fullstack (Symfony, React) et logiciel (C++, Unity).',
+  description: 'Développeur fullstack (Symfony, React) et logiciel (C++, Unity), diplômé du BUT Informatique de l’IUT Clermont Auvergne.',
   alumniOf: { '@type': 'EducationalOrganization', name: 'IUT Clermont Auvergne' },
   knowsAbout: ['PHP', 'Symfony', 'React', 'TypeScript', 'C++', 'C#', 'Unity', 'SQL'],
   sameAs: ['https://github.com/JoaDouillard', 'https://linkedin.com/in/joachim-douillard'],
@@ -67,8 +67,8 @@ const jsonLdPerson = {
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png" />
     <link rel="manifest" href="/images/favicon/site.webmanifest" />
-    <meta name="msapplication-TileColor" content="#04030a" />
-    <meta name="theme-color" content="#04030a" />
+    <meta name="msapplication-TileColor" content="#12101f" />
+    <meta name="theme-color" content="#12101f" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
@@ -188,10 +188,25 @@ const jsonLdPerson = {
             }
           });
 
+          // Une section dont le contenu deborde (ex. /contact) doit pouvoir defiler
+          // avant que la molette ne serve a changer de page, sinon son bas est
+          // inatteignable a la souris.
+          function peutDefiler(cible: EventTarget | null, sens: number): boolean {
+            const sc = (cible as Element)?.closest?.('.slide-inner');
+            if (!sc) return false;
+            const ov = getComputedStyle(sc).overflowY;
+            if (ov !== 'auto' && ov !== 'scroll') return false;
+            if (sc.scrollHeight <= sc.clientHeight + 1) return false;
+            return sens > 0
+              ? sc.scrollTop + sc.clientHeight < sc.scrollHeight - 1
+              : sc.scrollTop > 1;
+          }
+
           let wheelLock = false;
           document.addEventListener('wheel', (e) => {
             const idx = curIdx();
             if (idx === -1) return; // page projet — scroll normal autorisé
+            if (peutDefiler(e.target, e.deltaY)) return; // defilement interne prioritaire
             e.preventDefault();
             if (wheelLock) return;
             wheelLock = true;
