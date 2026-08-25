@@ -258,6 +258,104 @@ body[data-page="contact"]  { background: radial-gradient(ellipse 65% 65% at 82% 
 }
 
 /* ============================================
+   MENU BURGER + MODE MOBILE
+   ============================================ */
+
+/* Bouton burger : absent du grand ecran, il remplace la nav a partir de 768px */
+#burger {
+  display: none;
+  width: 42px; height: 42px; padding: 0;
+  flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.15); border-radius: 7px;
+  cursor: pointer; flex-shrink: 0;
+}
+.burger-bar {
+  display: block; width: 18px; height: 2px; border-radius: 2px;
+  background: var(--color-text-primary);
+  transition: transform .25s ease, opacity .2s ease;
+}
+/* Les trois barres se replient en croix quand le menu est ouvert */
+.mnav-ouvert #burger .burger-bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.mnav-ouvert #burger .burger-bar:nth-child(2) { opacity: 0; }
+.mnav-ouvert #burger .burger-bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+#mnav {
+  display: none;
+  position: fixed; inset: 0; z-index: 400;
+  background: color-mix(in srgb, var(--color-bg-primary) 96%, transparent);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  align-items: center; justify-content: center;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .28s ease, visibility .28s ease;
+}
+#mnav[data-open="true"] { opacity: 1; visibility: visible; pointer-events: auto; }
+
+.mnav-inner {
+  display: flex; flex-direction: column; gap: .35rem;
+  width: min(88vw, 380px);
+}
+.mnav-item {
+  display: flex; align-items: baseline; gap: 1rem;
+  padding: .95rem 1.25rem; border-radius: 10px;
+  text-decoration: none;
+  font-family: var(--font-heading); font-size: 1.45rem; font-weight: 600;
+  color: var(--color-text-secondary);
+  border: 1px solid transparent;
+  transition: color .2s, background .2s, border-color .2s;
+}
+.mnav-item:hover { color: var(--color-text-primary); background: rgba(255,255,255,.04); }
+.mnav-item.on {
+  color: #fff;
+  background: rgba(139,92,246,.14);
+  border-color: rgba(139,92,246,.45);
+}
+.mnav-idx {
+  font-family: var(--font-mono); font-size: .85rem;
+  color: var(--color-accent-purple); flex-shrink: 0;
+}
+.mnav-socials {
+  display: flex; gap: .6rem; margin-top: 1.5rem; padding: 0 1.25rem;
+}
+
+@media (max-width: 768px) {
+  /* La page cesse d'etre un ecran fige : elle redevient un document qui defile. */
+  html:has(#page-main), body:has(#page-main) { overflow-y: auto; height: auto; }
+  #page-main {
+    position: static; overflow: visible;
+    display: block; min-height: 100dvh;
+  }
+  .slide-inner {
+    height: auto; max-width: 100%;
+    justify-content: flex-start;
+    padding-top: calc(var(--hdr-h) + 1.75rem);
+    padding-bottom: 3.5rem;
+  }
+  /* Ces sections geraient leur propre debordement, inutile une fois la page scrollable */
+  .contact-slide-inner, .skills-slide-inner, .about-slide-inner { overflow-y: visible; }
+  .contact-footer { position: static; margin-top: 2.5rem; }
+
+  /* Le contenu passe sous l'entete : il lui faut un fond pour rester lisible */
+  #hdr {
+    background: color-mix(in srgb, var(--color-bg-primary) 88%, transparent);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,.07);
+  }
+
+  /* Reperes propres a la navigation par ecrans, sans objet ici */
+  #dots, #arrows, #ctr { display: none; }
+  #hdr-center, #hdr-socials { display: none; }
+  #burger { display: flex; }
+  #mnav { display: flex; }
+}
+
+/* Menu ouvert : on fige le defilement derriere le panneau.
+   Le :has(#page-main) est indispensable ici, sinon la regle qui rend la page
+   defilable sur mobile l'emporte en specificite. */
+html.mnav-ouvert:has(#page-main),
+html.mnav-ouvert:has(#page-main) body { overflow: hidden; }
+
+/* ============================================
    TYPOGRAPHY HELPERS
    ============================================ */
 

@@ -111,7 +111,27 @@ const jsonLdPerson = {
               <span class="btn-label">LinkedIn</span>
             </a>
           </div>
+          <button id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mnav">
+            <span class="burger-bar"></span>
+            <span class="burger-bar"></span>
+            <span class="burger-bar"></span>
+          </button>
         </header>
+
+        <nav id="mnav" aria-label="Navigation mobile" data-open="false">
+          <div class="mnav-inner">
+            {NAV.map((item, i) => (
+              <a href={item.href} class:list={['mnav-item', { on: i === pageIndex }]}>
+                <span class="mnav-idx">{String(i + 1).padStart(2, '0')}</span>
+                <span class="mnav-label">{item.label}</span>
+              </a>
+            ))}
+            <div class="mnav-socials">
+              <a href="https://github.com/JoaDouillard" target="_blank" rel="noopener" class="hdr-social-btn">GitHub</a>
+              <a href="https://www.linkedin.com/in/joachim-douillard" target="_blank" rel="noopener" class="hdr-social-btn">LinkedIn</a>
+            </div>
+          </div>
+        </nav>
 
         <div id="dots" aria-label="Navigation par page">
           {NAV.map((item, i) => (
@@ -147,6 +167,34 @@ const jsonLdPerson = {
 
           const PAGES = ['/', '/about', '/projects', '/skills', '/contact'];
 
+          // Sous 768px la page redevient un document qui defile : la molette et le
+          // glissement doivent servir a lire, plus a changer de page.
+          const estMobile = () => window.matchMedia('(max-width: 768px)').matches;
+
+          // ---- Menu burger (delegue : survit aux View Transitions) ----
+          function mnavSet(ouvert: boolean) {
+            const b = document.getElementById('burger');
+            const m = document.getElementById('mnav');
+            if (!b || !m) return;
+            m.dataset.open = String(ouvert);
+            b.setAttribute('aria-expanded', String(ouvert));
+            b.setAttribute('aria-label', ouvert ? 'Fermer le menu' : 'Ouvrir le menu');
+            document.documentElement.classList.toggle('mnav-ouvert', ouvert);
+          }
+
+          document.addEventListener('click', (e) => {
+            const t = e.target as Element | null;
+            if (t?.closest?.('#burger')) {
+              mnavSet(document.getElementById('mnav')?.dataset.open !== 'true');
+            } else if (t?.closest?.('#mnav a')) {
+              mnavSet(false);
+            }
+          });
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') mnavSet(false);
+          });
+          document.addEventListener('astro:page-load', () => mnavSet(false));
+
           function curIdx(): number {
             const p = location.pathname.replace(/\/$/, '') || '/';
             return PAGES.indexOf(p);
@@ -178,6 +226,7 @@ const jsonLdPerson = {
           document.addEventListener('keydown', (e) => {
             const idx = curIdx();
             if (idx === -1) return; // page projet — touches libres
+            if (estMobile()) return; // defilement natif
             if (['ArrowDown', 'PageDown'].includes(e.key)) {
               e.preventDefault();
               if (idx < PAGES.length - 1) goTo(PAGES[idx + 1]);
@@ -206,6 +255,7 @@ const jsonLdPerson = {
           document.addEventListener('wheel', (e) => {
             const idx = curIdx();
             if (idx === -1) return; // page projet — scroll normal autorisé
+            if (estMobile()) return; // defilement natif
             if (peutDefiler(e.target, e.deltaY)) return; // defilement interne prioritaire
             e.preventDefault();
             if (wheelLock) return;
@@ -218,6 +268,7 @@ const jsonLdPerson = {
           let touchStartY = 0;
           document.addEventListener('touchstart', (e) => { touchStartY = e.touches[0].clientY; }, { passive: true });
           document.addEventListener('touchend', (e) => {
+            if (estMobile()) return; // le doigt fait defiler, il ne change plus de page
             const diff = touchStartY - e.changedTouches[0].clientY;
             const idx = curIdx();
             if (Math.abs(diff) > 50) {
