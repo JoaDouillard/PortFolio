@@ -75,10 +75,31 @@ portfolio/
 ## Design system
 
 ### Navigation
+
+**Grand ecran (> 768px)** — une page = un ecran fige :
 - **Multi-pages** : 5 pages plein ecran (/, /about, /projects, /skills, /contact) enchainees par View Transitions Astro
-- **Nav dots** fixes a droite avec labels au hover
-- **Navigation clavier** : ArrowUp/Down, PageUp/Down
-- Pages projet : animation "lift-up" a l'entree, bouton retour vers `/#projects`
+- `#page-main` est en `position: fixed`, le document ne defile pas
+- **Nav dots** fixes a droite avec labels au hover, fleches, compteur, barre de progression
+- **Molette, clavier (ArrowUp/Down, PageUp/Down) et glissement** changent de page
+- Exception : si une section deborde et est scrollable, la molette la fait defiler
+  avant de changer de page (`peutDefiler()` dans `Layout.astro`)
+
+**Mobile (<= 768px)** — la page redevient un document classique :
+- `#page-main` repasse en `position: static`, `.slide-inner` en hauteur automatique,
+  le body defile normalement
+- La navigation par molette, clavier et glissement est **neutralisee** (`estMobile()`)
+- Les points, fleches, compteur et liens d'entete sont masques au profit d'un
+  **menu burger** plein ecran (`#burger` + `#mnav`)
+- Le menu se ferme par Escape, par clic sur un lien, et verrouille le defilement
+  derriere lui
+- L'entete recoit un fond, le contenu passant desormais dessous
+
+> Pourquoi : en mode fige, le contenu debordait sur 4 pages sur 5 (jusqu'a +481px
+> sur /projects) et le moindre glissement changeait de page — ce contenu etait donc
+> totalement inatteignable au doigt.
+
+**Pages projet** : elles defilent nativement a toutes les tailles. Animation
+"lift-up" a l'entree, boutons flottants sticky (retour + GitHub).
 
 ### Palette (definie dans `global.css` via `@theme`)
 | Token | Valeur | Usage |
