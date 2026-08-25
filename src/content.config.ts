@@ -29,6 +29,9 @@ const projects = defineCollection({
     tools: z.array(z.string()).optional(),
     demoVideo: z.string().optional(),
     detailsMedia: z.string().optional(),
+    detailsPoster: z.string().optional(),
+    // true = la carte de /projects joue la demo au survol au lieu d'afficher la vignette
+    cardVideo: z.boolean().default(false),
   }),
 });
 

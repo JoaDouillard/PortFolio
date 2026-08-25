@@ -195,6 +195,16 @@ const jsonLdPerson = {
           });
           document.addEventListener('astro:page-load', () => mnavSet(false));
 
+          // Filet de securite : apres une navigation cote client, un <video> adopte
+          // depuis le document parse peut rester a l'etat EMPTY sans jamais lancer
+          // sa selection de ressource. On la declenche alors explicitement.
+          document.addEventListener('astro:page-load', () => {
+            document.querySelectorAll('video').forEach((v) => {
+              const vid = v as HTMLVideoElement;
+              if (vid.readyState === 0 && vid.networkState === 0) vid.load();
+            });
+          });
+
           function curIdx(): number {
             const p = location.pathname.replace(/\/$/, '') || '/';
             return PAGES.indexOf(p);

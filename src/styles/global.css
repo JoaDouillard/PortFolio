@@ -27,7 +27,7 @@
   --slide-ease: cubic-bezier(.4, 0, .2, 1);
 
   /* Header height token used everywhere */
-  --hdr-h: 64px;
+  --hdr-h: 72px;
 }
 
 /* ============================================
@@ -48,8 +48,13 @@ html, body {
    texte ET espacements grandissent ensemble, la mise en page reste coherente.
    Conditionne aussi a la hauteur pour ne pas deborder les pages non scrollables. */
 /* Ecrans courts : les pages portfolio tiennent dans 100vh sans scroll, il faut
-   donc redescendre l'echelle sous peine de rogner le bas du contenu. */
-@media (max-height: 800px) { html { font-size: 14.5px; } }
+   donc redescendre l'echelle sous peine de rogner le bas du contenu. L'entete
+   reprend aussi sa hauteur compacte : les 8px d'aisance ne sont finançables
+   que quand la hauteur ne manque pas. */
+@media (max-height: 800px) {
+  html { font-size: 14.5px; }
+  :root { --hdr-h: 64px; }
+}
 @media (min-width: 1800px) and (min-height: 1000px) { html { font-size: 17px; } }
 @media (min-width: 2400px) and (min-height: 1300px) { html { font-size: 18.5px; } }
 
@@ -128,7 +133,8 @@ body[data-page="contact"]  { background: radial-gradient(ellipse 65% 65% at 82% 
 #hdr {
   position: fixed; top: 0; left: 0; right: 0;
   z-index: 300; height: var(--hdr-h);
-  padding: 0 clamp(1.5rem, 5vw, 5rem);
+  /* padding haut : sans lui le logo et les boutons frolent le bord de la fenetre */
+  padding: .5rem clamp(1.5rem, 5vw, 5rem) 0;
   display: flex; align-items: center; justify-content: space-between;
 }
 
@@ -902,7 +908,7 @@ code, pre          { font-family: var(--font-mono); }
 
 @media (min-width: 2560px) {
   :root {
-    --hdr-h: 72px;
+    --hdr-h: 80px;
   }
   .slide-inner { max-width: 1800px; }
   .hero-name { font-size: clamp(8rem, 9vw, 13rem); }
@@ -1233,6 +1239,10 @@ code, pre          { font-family: var(--font-mono); }
   background: var(--color-bg-surface);
 }
 .proj-media video, .proj-media img { width: 100%; display: block; }
+/* Tant que les metadonnees ne sont pas chargees, un <video> n'a aucune dimension
+   intrinseque et s'effondre a la hauteur par defaut de 150px. On impose le ratio
+   reel des sources pour que le lecteur occupe sa vraie place des le premier rendu. */
+.proj-media video { aspect-ratio: 16 / 9; background: #000; }
 
 /* Skills */
 .proj-skills { display: flex; flex-wrap: wrap; gap: 2.5rem; }

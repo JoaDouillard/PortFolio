@@ -11,6 +11,7 @@ interface Props {
   thumbnail?: string;
   demoVideo?: string;
   detailsMedia?: string;
+  detailsPoster?: string;
   github: string;
   projectType?: string;
   duration?: string;
@@ -163,7 +164,7 @@ const jsonLdProject = {
         <section class="proj-section">
           <div class="proj-sec-lbl">// démo</div>
           <div class="proj-media">
-            <video src={`${d.demoVideo}#t=0.5`} controls preload="metadata" playsinline>
+            <video src={d.demoVideo} poster={d.thumbnail} controls preload="metadata" playsinline>
               <track kind="captions" />
             </video>
           </div>
@@ -176,7 +177,7 @@ const jsonLdProject = {
           <div class="proj-sec-lbl">// détails techniques</div>
           <div class="proj-media">
             {isVideo(d.detailsMedia) ? (
-              <video src={`${d.detailsMedia}#t=0.5`} controls preload="metadata" playsinline>
+              <video src={d.detailsMedia} poster={d.detailsPoster} controls preload="metadata" playsinline>
                 <track kind="captions" />
               </video>
             ) : (

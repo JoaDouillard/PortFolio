@@ -8,6 +8,7 @@ accent: "cyan"
 thumbnail: "/images/projects/project1/VignetteP1.webp"
 demoVideo: "/images/projects/project1/DemoP1.webm"
 detailsMedia: "/images/projects/project1/DetailsP1.webm"
+detailsPoster: "/images/projects/project1/DetailsP1-poster.webp"
 github: "https://github.com/JoaDouillard/SymfonyProject"
 description: "Application fullstack de gestion d'événements musicaux combinant un backend Symfony 6 avec une API RESTful et une interface React."
 order: 1
