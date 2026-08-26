@@ -470,6 +470,7 @@ code, pre          { font-family: var(--font-mono); }
   font-size: clamp(0.9rem, 1.2vw, 1.04rem); color: var(--color-text-secondary);
   line-height: 1.8; margin-bottom: 1rem;
 }
+.about-bio--last { margin-bottom: 1.5rem; }
 
 .ppp-block {
   background: rgba(139,92,246,.06); border: 1px solid rgba(139,92,246,.15);
@@ -670,17 +671,24 @@ code, pre          { font-family: var(--font-mono); }
 }
 .skills-extra-grid {
   display: grid; grid-template-columns: repeat(2, 1fr);
-  gap: 1.25rem; margin-bottom: 1.5rem;
+  gap: 1.75rem 1.5rem; margin-bottom: 1.5rem;
 }
 @media (max-width: 480px) { .skills-extra-grid { grid-template-columns: 1fr; } }
 
 .skill-col-label {
   font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-text-muted);
-  text-transform: uppercase; letter-spacing: .1em; margin-bottom: .6rem;
+  text-transform: uppercase; letter-spacing: .1em; margin-bottom: .75rem;
 }
-.skill-badges { display: flex; flex-wrap: wrap; gap: .35rem; }
+/* Grille plutot que flex-wrap : a largeurs variables, le flux produisait des
+   lignes tantot pleines tantot presque vides. Des colonnes egales alignent tout. */
+.skill-badges {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+  gap: .5rem;
+}
 .skill-badge {
-  font-family: var(--font-mono); font-size: 0.75rem; padding: .25rem .65rem;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  font-family: var(--font-mono); font-size: 0.75rem; padding: .45rem .5rem;
   background: rgba(139,92,246,.08); border: 1px solid rgba(139,92,246,.18);
   border-radius: 4px; color: var(--color-text-secondary); transition: all .2s;
 }
@@ -1465,15 +1473,30 @@ code, pre          { font-family: var(--font-mono); }
   .proj-grid { gap: 1.15rem; }
   .card-hint { display: none; }
 
-  /* --- Photo de profil : masquee sous 900px faute de place dans l'ancien
-         modele fige. La page defile desormais, on peut la remontrer. --- */
-  .about-photo-col { display: block; }
+  /* --- Page Profil ---
+     La colonne de contenu s'efface en tant que boite (display: contents) : ses
+     enfants deviennent des elements de la grille, ce qui permet d'intercaler la
+     photo entre le premier paragraphe et la suite du texte. */
+  .about-slide-inner { gap: 1rem; }
+  .about-content-col { display: contents; }
+  .about-content-col > .s-head        { order: 1; }
+  .about-content-col > .about-bio     { order: 2; margin-bottom: 0; }
+  .about-photo-col                    { order: 3; display: block; }
+  .about-content-col > .about-bio--last { order: 4; margin-bottom: 0; }
+  .about-content-col > .ppp-block     { order: 5; }
+
+  /* Cadre carre : le cliche d'origine a pres de 27% de fond vide au-dessus de la
+     tete. Un cadrage carre laisse assez de marge pour l'evacuer, et le point
+     focal a 62% decale la fenetre vers le bas, donc vers le sujet.
+     Les marges auto recentrent le cadre, qui etait decale de 20px faute de
+     remplir toute la largeur de la colonne. */
   .about-photo-wrap {
-    aspect-ratio: 4 / 3;
-    max-height: 230px;
-    max-width: 100%;
+    aspect-ratio: 1 / 1;
+    max-height: none;
+    max-width: 250px;
+    margin: .35rem auto .6rem;
   }
-  .about-photo-inner img { object-position: center 22%; }
+  .about-photo-inner img { object-position: center 62%; }
 
   /* --- Respiration generale --- */
   .s-head { margin-bottom: 1.25rem; }
